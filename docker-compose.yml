@@ -1,0 +1,12 @@
+services:
+  token-monitor:
+    build: .
+    ports:
+      - "8787:8000"
+    volumes:
+      - ~/.claude:/data/claude:ro
+      - ./data:/data/db
+    environment:
+      - CLAUDE_DATA_DIR=/data/claude
+      - DB_PATH=/data/db/monitor.db
+    restart: unless-stopped
